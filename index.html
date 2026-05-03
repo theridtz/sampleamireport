@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team 16 — 5 Dysfunctions of a Team: Post-Programme Report</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0f2f5; color: #1a1a2e; line-height: 1.65;
+    }
+
+    /* HEADER */
+    .report-header {
+      background: linear-gradient(140deg, #0f0c29 0%, #302b63 55%, #24243e 100%);
+      color: white; padding: 60px 56px 52px; position: relative; overflow: hidden;
+    }
+    .report-header::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 380px; height: 380px; border-radius: 50%; background: rgba(167,139,250,0.08);
+    }
+    .report-header::after {
+      content: ''; position: absolute; bottom: -80px; left: 240px;
+      width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,0.03);
+    }
+    .header-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .badge {
+      display: inline-block; background: rgba(167,139,250,0.2); border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 20px; padding: 5px 14px; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; color: #c4b5fd;
+    }
+    .logo-area { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+    .report-header h1 { font-size: 42px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; position: relative; z-index: 1; }
+    .report-header h1 span { color: #a78bfa; }
+    .report-header .subtitle { font-size: 15.5px; color: rgba(255,255,255,0.58); max-width: 580px; margin-bottom: 40px; line-height: 1.7; position: relative; z-index: 1; }
+    .stats-row { display: flex; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .stat-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); border-radius: 12px; padding: 14px 22px; min-width: 130px; }
+    .stat-card .label { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
+    .stat-card .value { font-size: 26px; font-weight: 900; color: white; }
+    .stat-card .unit { font-size: 12px; color: rgba(255,255,255,0.45); margin-left: 3px; }
+
+    /* INTRO BAND */
+    .intro-band { background: white; border-bottom: 1px solid #e2e8f0; padding: 32px 56px; }
+    .intro-band h2 { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #6d28d9; margin-bottom: 8px; }
+    .intro-band p { font-size: 14.5px; color: #4b5563; max-width: 800px; line-height: 1.75; }
+
+    /* MAIN */
+    .main { max-width: 1020px; margin: 0 auto; padding: 44px 28px 88px; }
+
+    /* ZONE LEGEND */
+    .zone-legend { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+    .zone-legend-item {
+      display: flex; align-items: center; gap: 8px; background: white; border-radius: 8px;
+      padding: 8px 14px; font-size: 12.5px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.07); color: #374151;
+    }
+    .zdot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .zdot.red { background: #ef4444; } .zdot.yellow { background: #f59e0b; } .zdot.green { background: #10b981; }
+
+    /* ZONE OVERVIEW */
+    .zone-overview { background: white; border-radius: 20px; padding: 28px 32px; margin-bottom: 36px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+    .zone-overview-title { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #6d28d9; margin-bottom: 20px; }
+    .zone-rows { display: flex; flex-direction: column; gap: 12px; }
+    .zone-row { display: grid; grid-template-columns: 28px 1fr 180px 100px; align-items: center; gap: 16px; }
+    .zone-row-num { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: white; flex-shrink: 0; }
+    .zn1 { background: linear-gradient(135deg,#6d28d9,#8b5cf6); }
+    .zn2 { background: linear-gradient(135deg,#0369a1,#0ea5e9); }
+    .zn3 { background: linear-gradient(135deg,#b45309,#f59e0b); }
+    .zn4 { background: linear-gradient(135deg,#be185d,#f472b6); }
+    .zn5 { background: linear-gradient(135deg,#065f46,#10b981); }
+    .zone-row-name { font-size: 14px; font-weight: 700; color: #111827; }
+    .zone-row-name span { display: block; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 1px; }
+    .zone-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; }
+    .zone-bar .zb-red { background: #ef4444; flex: 1; } .zone-bar .zb-yellow { background: #f59e0b; flex: 1; } .zone-bar .zb-green { background: #10b981; flex: 1; } .zone-bar .zb-gap { width: 3px; background: #f0f2f5; flex-shrink: 0; }
+    .zone-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 20px; padding: 5px 12px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; }
+    .zone-badge.red { background: #fee2e2; color: #991b1b; } .zone-badge.yellow { background: #fef3c7; color: #92400e; } .zone-badge.green { background: #d1fae5; color: #065f46; }
+    .zone-badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .zone-badge.red .zone-badge-dot { background: #ef4444; } .zone-badge.yellow .zone-badge-dot { background: #f59e0b; } .zone-badge.green .zone-badge-dot { background: #10b981; }
+    .zone-bar-wrap { position: relative; }
+    .zone-needle { position: absolute; top: -3px; width: 4px; height: 16px; background: #1a1a2e; border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 0 2px white; }
+
+    /* SECTIONS */
+    .section { margin-bottom: 32px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+    .section-header { display: flex; align-items: flex-start; gap: 18px; padding: 28px 36px 22px; border-bottom: 1px solid #f1f5f9; }
+    .dysfunc-number { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900; flex-shrink: 0; color: white; margin-top: 3px; }
+    .n1{background:linear-gradient(135deg,#6d28d9,#8b5cf6);} .n2{background:linear-gradient(135deg,#0369a1,#0ea5e9);} .n3{background:linear-gradient(135deg,#b45309,#f59e0b);} .n4{background:linear-gradient(135deg,#be185d,#f472b6);} .n5{background:linear-gradient(135deg,#065f46,#10b981);}
+    .section-title-block { flex: 1; }
+    .section-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #9ca3af; margin-bottom: 3px; }
+    .section-title { font-size: 20px; font-weight: 900; color: #111827; margin-bottom: 3px; }
+    .section-plain-name { font-size: 13px; color: #6b7280; font-style: italic; margin-bottom: 10px; }
+    .section-zone-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* BEHAVIOR BLOCKS */
+    .behaviors { padding: 22px 36px; display: flex; flex-direction: column; gap: 12px; }
+    .behavior-block { border-radius: 12px; overflow: hidden; border: 1px solid transparent; }
+    .behavior-block.red { border-color: #fecaca; background: #fff8f8; }
+    .behavior-block.yellow { border-color: #fde68a; background: #fffdf4; }
+    .behavior-block.green { border-color: #a7f3d0; background: #f5fdf9; }
+    .behavior-flag { display: flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .behavior-block.red .behavior-flag { background: #fee2e2; color: #991b1b; }
+    .behavior-block.yellow .behavior-flag { background: #fef3c7; color: #92400e; }
+    .behavior-block.green .behavior-flag { background: #d1fae5; color: #065f46; }
+    .behavior-body { display: grid; grid-template-columns: 1fr 1fr; }
+    .behavior-col { padding: 15px 18px; }
+    .behavior-col:first-child { border-right: 1px solid rgba(0,0,0,0.06); }
+    .col-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 7px; }
+    .behavior-block.red .col-label { color: rgba(153,27,27,0.5); }
+    .behavior-block.yellow .col-label { color: rgba(146,64,14,0.5); }
+    .behavior-block.green .col-label { color: rgba(6,95,70,0.5); }
+    .col-label.specific { opacity: 1; }
+    .behavior-block.red .col-label.specific { color: #991b1b; }
+    .behavior-block.yellow .col-label.specific { color: #92400e; }
+    .behavior-block.green .col-label.specific { color: #065f46; }
+    .col-content { font-size: 13.5px; color: #374151; line-height: 1.62; }
+    .tag {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.8px;
+      text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 9px;
+    }
+    .tag.blind { background: #fee2e2; color: #991b1b; }
+    .tag.watch { background: #fef3c7; color: #92400e; }
+    .tag.strength { background: #d1fae5; color: #065f46; }
+
+    /* ZONE DESCRIPTOR */
+    .zone-descriptor { margin: 14px 0 0; padding: 15px 18px; border-radius: 10px; font-size: 13.5px; line-height: 1.72; color: #374151; border-left: 3px solid transparent; }
+    .zone-descriptor.red { background: #fff5f5; border-left-color: #ef4444; }
+    .zone-descriptor.yellow { background: #fffbeb; border-left-color: #f59e0b; }
+    .zone-descriptor.green { background: #f0fdf4; border-left-color: #10b981; }
+    .zone-descriptor .zd-label { font-size: 10px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 7px; display: block; }
+    .zone-descriptor.red .zd-label { color: #b91c1c; }
+    .zone-descriptor.yellow .zd-label { color: #b45309; }
+    .zone-descriptor.green .zd-label { color: #047857; }
+
+    /* KEY INSIGHTS */
+    .insights-box { margin: 4px 36px 0; background: #1e1b4b; border-radius: 12px; padding: 20px 24px; }
+    .insights-box .box-label { font-size: 10px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #a78bfa; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .insights-box .box-label::before { content: '◆'; font-size: 8px; }
+    .insights-box ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .insights-box li { display: flex; gap: 10px; font-size: 13.5px; color: rgba(255,255,255,0.82); align-items: flex-start; line-height: 1.55; }
+    .insights-box li::before { content: '→'; color: #a78bfa; font-size: 14px; flex-shrink: 0; line-height: 1.4; }
+
+    /* RECOMMENDATIONS */
+    .recs-box { margin: 14px 36px 28px; background: #f0f7ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 20px 24px; }
+    .recs-box .box-label { font-size: 10px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .recs-box .box-label::before { content: '✦'; font-size: 9px; }
+    .recs-box ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .recs-box li { display: flex; gap: 10px; font-size: 13.5px; color: #1e3a5f; align-items: flex-start; line-height: 1.55; }
+    .recs-box li .rec-num { background: #1d4ed8; color: white; font-size: 10px; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+    /* CLOSING */
+    .closing { background: linear-gradient(140deg,#0f0c29,#302b63); border-radius: 20px; padding: 44px 48px; color: white; margin-bottom: 36px; }
+    .closing-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #a78bfa; margin-bottom: 14px; }
+    .closing h3 { font-size: 24px; font-weight: 900; margin-bottom: 14px; color: white; line-height: 1.25; }
+    .closing p { font-size: 14.5px; color: rgba(255,255,255,0.68); line-height: 1.8; max-width: 720px; margin-bottom: 28px; }
+    .priority-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .priority-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 18px; }
+    .priority-card .prio-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+    .priority-card .prio-title { font-size: 14px; font-weight: 800; color: #a78bfa; margin-bottom: 6px; }
+    .priority-card .prio-text { font-size: 12.5px; color: rgba(255,255,255,0.6); line-height: 1.55; }
+
+    /* FOOTER */
+    .report-footer { background: #111827; color: rgba(255,255,255,0.35); text-align: center; padding: 24px; font-size: 12px; letter-spacing: 0.4px; }
+    .report-footer strong { color: rgba(255,255,255,0.6); }
+
+    @media (max-width: 680px) {
+      .report-header { padding: 40px 20px 36px; } .report-header h1 { font-size: 28px; }
+      .intro-band { padding: 24px 20px; } .main { padding: 28px 16px 60px; }
+      .behavior-body { grid-template-columns: 1fr; }
+      .behavior-col:first-child { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
+      .behaviors, .section-header { padding-left: 20px; padding-right: 20px; }
+      .insights-box, .recs-box { margin-left: 20px; margin-right: 20px; }
+      .zone-row { grid-template-columns: 28px 1fr; gap: 10px; }
+      .zone-row .zone-bar-wrap, .zone-row .zone-badge { display: none; }
+      .priority-grid { grid-template-columns: 1fr; } .closing { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-top">
+    <div class="badge">Post-Programme Report</div>
+    <div class="logo-area">Aktivate</div>
+  </div>
+  <h1>Team 16<br/><span>How Did We Work as a Team?</span></h1>
+  <p class="subtitle">
+    This report looks at what your team did inside the simulation — and what it reveals about how you actually
+    work together. It's not a score card. It's a mirror. Read it as a team.
+  </p>
+  <div class="stats-row">
+    <div class="stat-card"><div class="label">Completion Time</div><div class="value">43<span class="unit">:45 min</span></div></div>
+    <div class="stat-card"><div class="label">Dead Ends Hit</div><div class="value">13<span class="unit"> total</span></div></div>
+    <div class="stat-card"><div class="label">Times Someone Fell</div><div class="value">21<span class="unit"> total</span></div></div>
+    <div class="stat-card"><div class="label">Final Stage Reached</div><div class="value">41<span class="unit">:03</span></div></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro-band">
+  <h2>What Is This Report?</h2>
+  <p>
+    The maze wasn't just a game. Every choice your team made — when to explore, when to ask for help, when to
+    speak up, when to push harder — shows up in the data. This report uses a framework called
+    <strong>The Five Dysfunctions of a Team</strong> to make sense of those choices. For each area, you'll see
+    what happened in the game, and precisely what that behaviour signals about how your team operates in real life —
+    including your specific strengths and blindspots.
+  </p>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="zone-legend">
+    <div class="zone-legend-item"><div class="zdot red"></div> Red Zone — Needs immediate attention</div>
+    <div class="zone-legend-item"><div class="zdot yellow"></div> Yellow Zone — Showing up but not consistent</div>
+    <div class="zone-legend-item"><div class="zdot green"></div> Green Zone — Doing this well</div>
+  </div>
+
+  <!-- ZONE OVERVIEW -->
+  <div class="zone-overview">
+    <div class="zone-overview-title">Where Team 16 Is Right Now — At a Glance</div>
+    <div class="zone-rows">
+      <div class="zone-row">
+        <div class="zone-row-num zn1">1</div>
+        <div class="zone-row-name">Feeling Safe to Be Honest<span>Some members are open — others are still holding back</span></div>
+        <div class="zone-bar-wrap"><div class="zone-bar"><div class="zb-red"></div><div class="zb-gap"></div><div class="zb-yellow"></div><div class="zb-gap"></div><div class="zb-green"></div></div><div class="zone-needle" style="left:50%"></div></div>
+        <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-row-num zn2">2</div>
+        <div class="zone-row-name">Speaking Up When Something's Wrong<span>The team's biggest gap right now</span></div>
+        <div class="zone-bar-wrap"><div class="zone-bar"><div class="zb-red"></div><div class="zb-gap"></div><div class="zb-yellow"></div><div class="zb-gap"></div><div class="zb-green"></div></div><div class="zone-needle" style="left:16%"></div></div>
+        <div class="zone-badge red"><div class="zone-badge-dot"></div> Red Zone</div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-row-num zn3">3</div>
+        <div class="zone-row-name">Owning Your Full Role<span>Some members went all in — others didn't</span></div>
+        <div class="zone-bar-wrap"><div class="zone-bar"><div class="zb-red"></div><div class="zb-gap"></div><div class="zb-yellow"></div><div class="zb-gap"></div><div class="zb-green"></div></div><div class="zone-needle" style="left:50%"></div></div>
+        <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-row-num zn4">4</div>
+        <div class="zone-row-name">Calling Out Patterns That Hurt the Team<span>Individuals self-corrected; the team didn't</span></div>
+        <div class="zone-bar-wrap"><div class="zone-bar"><div class="zb-red"></div><div class="zb-gap"></div><div class="zb-yellow"></div><div class="zb-gap"></div><div class="zb-green"></div></div><div class="zone-needle" style="left:42%"></div></div>
+        <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+      </div>
+      <div class="zone-row">
+        <div class="zone-row-num zn5">5</div>
+        <div class="zone-row-name">Playing for the Team, Not Just Yourself<span>The rescues were real — the finish line was shared</span></div>
+        <div class="zone-bar-wrap"><div class="zone-bar"><div class="zb-red"></div><div class="zb-gap"></div><div class="zb-yellow"></div><div class="zb-gap"></div><div class="zb-green"></div></div><div class="zone-needle" style="left:60%"></div></div>
+        <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ AREA 1 ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="dysfunc-number n1">1</div>
+      <div class="section-title-block">
+        <div class="section-tag">Area 1 — The Foundation</div>
+        <div class="section-title">Feeling Safe to Be Honest</div>
+        <div class="section-plain-name">In the framework: "Absence of Trust"</div>
+        <div class="section-zone-row">
+          <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+        </div>
+        <div class="zone-descriptor yellow">
+          <span class="zd-label">What Yellow Zone Means for Team 16</span>
+          Trust exists on this team — but it isn't evenly spread. The middle lane member demonstrates what psychological safety looks like in practice: proactive, honest about needing help, self-correcting without being asked. The right lane member shows the gap: someone who held back throughout the entire game even though their role was structurally the <em>safest</em> in the simulation. Yellow here means the raw ingredients are present — some members are genuinely open — but the conditions that produce trust haven't yet been built into a team-wide norm. Two or three members operate with openness by default; it hasn't become everyone's baseline. This team will stay in Yellow — or drift toward Red — unless the environment is actively shaped to bring the quieter members to the same level of openness already demonstrated by the strongest ones.
+        </div>
+      </div>
+    </div>
+
+    <div class="behaviors">
+
+      <div class="behavior-block red">
+        <div class="behavior-flag">🚩 Red Flag — Playing it safe at the team's expense</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The right lane member had the easiest role — lowest risk, most freedom, fewest penalties. Despite this, they stayed cautious and slow throughout the entire game. They didn't ask for help. They didn't offer any. They moved at their own careful pace, and the team absorbed the cost.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag blind">Blindspot</div>
+              This is the key tell: when a team member holds back even when the environment is structurally safe, the problem isn't the environment — it's that safety hasn't been <em>felt</em>. In your real work, this person is likely the quietest voice when plans are being made, and the last to flag when something's going wrong. The risk is invisible: their holding back won't announce itself. It will just quietly slow things down, and nobody will know why.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block yellow">
+        <div class="behavior-flag">🟡 Yellow Flag — Nobody actually decided who does what</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The debrief question surfaced: "How did the team decide who would explore first?" The honest answer: they didn't. Someone just started, and others followed. Roles were assumed, not agreed on. The team relied on whoever stepped forward, rather than a conscious decision made together.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag watch">Watch For</div>
+              This is likely your team's default operating mode — things get done because someone takes initiative, not because the team explicitly agreed who's responsible. It works as long as the initiative-takers show up. The moment they don't, tasks fall through the gap and nobody knows whose job it was. In real work, look for undone tasks that everyone assumed someone else was handling. That's where this pattern shows its cost.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block green">
+        <div class="behavior-flag">🟢 Green Flag — Showing up even while needing help</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The middle lane member needed support from others to navigate certain zones — but didn't wait passively. They explored first, hit dead ends, didn't repeat them, and contributed what they could before help arrived. They were honest about needing support, and still gave what they had.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag strength">Strength</div>
+              This member is your team's trust anchor — and almost certainly plays the same role in real work. They're likely the one who surfaces problems early, asks the questions others are thinking but won't say, and keeps the team from quietly working on the wrong thing for too long. This is a real competitive advantage. The team's job is to build its culture around this behaviour — not leave it as one person's personal style while others continue to hold back.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insights-box">
+      <div class="box-label">Key Insights</div>
+      <ul>
+        <li>The right lane member was slow not because the role was hard — it was the easiest role in the game. The limiting factor was confidence, not capability. That's a team culture issue, not an individual one, and it won't fix itself without a deliberate shift.</li>
+        <li>This team moves by assumption rather than agreement. It creates a hidden fragility: when the usual initiative-takers aren't available, the team stalls because there's no structure underneath the initiative.</li>
+        <li>The middle lane member is the model. The team's next step is making their approach — honest, proactive, vulnerable — the expected norm for everyone, not just them.</li>
+      </ul>
+    </div>
+
+    <div class="recs-box">
+      <div class="box-label">Possible Recommendations</div>
+      <ul>
+        <li><span class="rec-num">1</span> Before the next project kicks off, have each person state out loud: what they own, what they need from others, and where they expect to struggle. Making it normal to say "this is hard for me" — before it becomes a crisis — changes the team's culture faster than anything else.</li>
+        <li><span class="rec-num">2</span> Build a team habit around flagging early. "I'm stuck" should be useful information, not an embarrassment. Leaders and senior members who model this first give everyone else permission to do the same.</li>
+        <li><span class="rec-num">3</span> Name the middle lane member's approach explicitly with the team — not as praise, but as a benchmark. "This is what contributing under uncertainty looks like. What would it take for all of us to do this?"</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ═══ AREA 2 ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="dysfunc-number n2">2</div>
+      <div class="section-title-block">
+        <div class="section-tag">Area 2 — The Team's Biggest Gap</div>
+        <div class="section-title">Speaking Up When Something's Wrong</div>
+        <div class="section-plain-name">In the framework: "Fear of Conflict"</div>
+        <div class="section-zone-row">
+          <div class="zone-badge red"><div class="zone-badge-dot"></div> Red Zone</div>
+        </div>
+        <div class="zone-descriptor red">
+          <span class="zd-label">What Red Zone Means for Team 16</span>
+          Red here doesn't mean the team is hostile or broken — it means this is the dysfunction doing the most active, measurable damage right now. The evidence is specific: 7 dead ends in a single zone, zero peer redirects, and an "excessively compliant, timid" right lane profile that ran unchallenged for the full 43 minutes. Every dead end after the first was a moment when someone could have said <em>stop, let's try something different</em>. Nobody did. Red Zone means the team has the <em>ability</em> to speak up — the misleading information moment proves that — but doesn't yet do so early, consistently, or for the slow-burn problems that don't announce themselves as crises. In practice, this means teams execute confidently in the wrong direction for weeks before someone finally surfaces what everyone was privately thinking. Of the five areas, this is the one to address first — because unresolved, it costs the team in every other area too.
+        </div>
+      </div>
+    </div>
+
+    <div class="behaviors">
+
+      <div class="behavior-block red">
+        <div class="behavior-flag">🚩 Red Flag — Going along when the team needed someone to speak up</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              Zone 4/7 recorded 7 dead ends — more than the other two zones combined. The team kept moving in the same wrong direction without anyone stopping to question it. The right lane member was tagged "excessively compliant" and "timid." Nobody pushed back. Nobody redirected. The silence was consistent.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag blind">Blindspot</div>
+              Seven dead ends in one zone, zero redirects. This is your team's clearest blindspot in action: when a direction isn't working, the default is to keep going rather than stop and question. In your real work, this is the project that drifts for three weeks before someone finally says "wait — are we even solving the right problem?" The silence in Zone 4/7 wasn't a one-off. It was a pattern. That's the one to break first.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block yellow">
+        <div class="behavior-flag">🟡 Yellow Flag — Coordinating well, but never debating the plan</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The team coordinated — rescues happened, zones got cleared. But decisions about direction and strategy were never openly discussed. With 13 dead ends total and final zones only reached in the last stretch, there was likely useful thinking sitting in individuals' heads that never made it into the conversation.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag watch">Watch For</div>
+              This team is good at executing once a direction is set. What it's less good at is collectively questioning whether the direction is right in the first place. In real work, you'll reliably deliver what you're asked to do — but you may not push back on whether you should be doing it. That gap between executing well and thinking well together is where significant time and effort gets lost.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block green">
+        <div class="behavior-flag">🟢 Green Flag — Someone raised the alarm before it was too late</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The 2nd floor contained misleading information designed to cause falls. This team had fewer misleading-information falls than expected — someone spotted the false signals, told the others, and the team avoided unnecessary setbacks. That single act of speaking up accelerated the whole team's progress.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag strength">Strength</div>
+              This is your team's proof of concept: you <em>can</em> speak up when the threat is visible and the consequence is immediate. That's real. The gap is making that same courage available for the slower, less obvious problems — the drifting plan, the wrong assumption from Week 1, the pattern nobody's naming in the retrospective. Your team speaks up in a crisis. The goal is making it a habit, not a last resort.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insights-box">
+      <div class="box-label">Key Insights</div>
+      <ul>
+        <li>Zone 4/7's 7 dead ends are not just a navigation problem — they're a silence problem. Every dead end after the first was a moment when someone could have redirected the team. Nobody did. That silence has a direct, measurable cost in real work.</li>
+        <li>"Excessive compliance" sounds polite. In practice, it means following the group even when you know something's off — and that's one of the quietest and most expensive ways a team can fail. This team has at least one member for whom going along is the default, even when it shouldn't be.</li>
+        <li>The misleading information moment is the green shoot: this team can raise the alarm. The work is extending that capacity from high-stakes, obvious moments to everyday decisions before they compound.</li>
+      </ul>
+    </div>
+
+    <div class="recs-box">
+      <div class="box-label">Possible Recommendations</div>
+      <ul>
+        <li><span class="rec-num">1</span> Build a team habit: at defined points during any project, anyone can call a 5-minute direction check — "Are we still on the right track?" Make it expected and scheduled, not a sign that something's gone wrong.</li>
+        <li><span class="rec-num">2</span> Try rotating a "challenger" role in team meetings — one person is specifically responsible for asking "does this actually make sense?" This removes the social awkwardness of being the only one who questions things.</li>
+        <li><span class="rec-num">3</span> Revisit the misleading information moment as a team. Ask: what made it possible for someone to speak up then? Work backwards to build those conditions into how you normally operate — not just when pressure forces it.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ═══ AREA 3 ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="dysfunc-number n3">3</div>
+      <div class="section-title-block">
+        <div class="section-tag">Area 3</div>
+        <div class="section-title">Owning Your Full Role</div>
+        <div class="section-plain-name">In the framework: "Lack of Commitment"</div>
+        <div class="section-zone-row">
+          <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+        </div>
+        <div class="zone-descriptor yellow">
+          <span class="zd-label">What Yellow Zone Means for Team 16</span>
+          Yellow on commitment means the team has it — but inconsistently, and not evenly across members or across the lifecycle of a task. The rescue behaviour was real. The middle lane member delivered properly once supported. The maze was finished. But the right lane's incomplete 2nd floor task and the team's energy curve — strong start, long plateau, scramble at the end — tell a more complete story: this team commits when pressure forces it, not as a default. Yellow here is not a failure grade; it's an honest diagnostic. Team 16 shows up when it counts. What's missing is the kind of sustained commitment that shows up in the middle of a project — in the quieter stretches, for the lower-visibility deliverables, before the deadline is close enough to feel real. Moving from Yellow to Green on this dimension means building commitment in, not just counting on it when the team's back is against the wall.
+        </div>
+      </div>
+    </div>
+
+    <div class="behaviors">
+
+      <div class="behavior-block red">
+        <div class="behavior-flag">🚩 Red Flag — Having a role but not fully living it</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The right lane member's role included completing tasks on both floors and helping others when possible. They did neither fully. The 2nd floor task was left incomplete. The support role was never activated. The role was given — the commitment wasn't. The team had to absorb what this member didn't do.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag blind">Blindspot</div>
+              Your team has a commitment gap that shows up most clearly in the lower-pressure moments — when nobody's watching and the stakes feel lower. The right lane member had the simplest role and still didn't complete it. In real work, watch for this in the tasks that seem less critical — the internal handoffs, the smaller deliverables, the "someone will get to it" items. Those are where commitment tends to quietly disappear, and where other team members quietly pick up the slack.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block yellow">
+        <div class="behavior-flag">🟡 Yellow Flag — Fast start, long drift, late sprint</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The team moved fast at the start — through the gate and into the first zone in under five minutes. Then momentum stalled. The final stage wasn't reached until 41:03 out of 43:45 minutes — 94% of their time used to cover 94% of the journey. A last-minute sprint got them across the line, but with almost no margin.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag watch">Watch For</div>
+              This team has a characteristic energy shape: strong at the start, slow through the middle, scrambling at the end. In your real work, this is the project with a great kickoff that becomes a quiet drift by Week 3 and a deadline panic in the final week. It's not a capability issue — it's a rhythm issue. If the team doesn't build deliberate mid-point check-ins, they'll keep repeating this shape, because nothing in the middle forces a reckoning until the end is close.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block green">
+        <div class="behavior-flag">🟢 Green Flag — Committed to finishing together</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              When a team member needed support, others stepped in with timely rescues — without being asked. The middle lane member, once supported, completed their task with precision. The team finished. That result didn't happen by accident — enough people cared about the shared outcome to make sure it happened.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag strength">Strength</div>
+              The rescue behaviour is this team's most valuable asset — and it almost certainly carries into real work. This is the team that rallies before a deadline, covers for a colleague without being asked, and doesn't let one person's gap sink the whole thing. That culture is real and worth protecting. The nuance: if covering becomes automatic, it can quietly enable the undercommitment it's compensating for. "We finish together" needs to coexist with "and then we talk about why we needed the rescue."
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insights-box">
+      <div class="box-label">Key Insights</div>
+      <ul>
+        <li>The right lane's incomplete role was visible from the start and stayed visible all the way to the end. When commitment is shallow, it usually shows up early and doesn't improve on its own — it needs to be named and addressed before it becomes the new normal.</li>
+        <li>The team's energy curve — fast start, long plateau, late push — is a pattern, not a fluke. It's predictable, which means it's also preventable. A deliberate mid-point check-in would catch the drift while there's still time to correct it.</li>
+        <li>The timely rescues are genuine. This team has the commitment to each other's success that most teams have to work years to build. That's the platform. Now the question is how to sustain it day-to-day, not just in the final stretch.</li>
+      </ul>
+    </div>
+
+    <div class="recs-box">
+      <div class="box-label">Possible Recommendations</div>
+      <ul>
+        <li><span class="rec-num">1</span> At the start of any project, each person states not just their task — but the <em>outcome</em> they're committing to and who else depends on them delivering it. This makes full ownership visible and shared from Day 1, rather than assumed.</li>
+        <li><span class="rec-num">2</span> Build a halfway review into every project. The drift between the kickoff and the deadline is predictable for this team — a structured mid-point check catches it before it becomes a crisis.</li>
+        <li><span class="rec-num">3</span> Make "we finish together" an explicit team value — agreed and named, not just something that happens in a crisis. When it's a named norm, it becomes an expectation. When it's just an instinct, it's fragile.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ═══ AREA 4 ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="dysfunc-number n4">4</div>
+      <div class="section-title-block">
+        <div class="section-tag">Area 4</div>
+        <div class="section-title">Calling Out Patterns That Hurt the Team</div>
+        <div class="section-plain-name">In the framework: "Avoidance of Accountability"</div>
+        <div class="section-zone-row">
+          <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+        </div>
+        <div class="zone-descriptor yellow">
+          <span class="zd-label">What Yellow Zone Means for Team 16</span>
+          This is a close Yellow — the right lane member's pattern running unchallenged for 43 minutes nearly puts this in Red. What keeps it Yellow: the middle lane's self-correction was consistent and clean throughout, and the team did hold each other to a standard during the misleading information episode. Yellow here means accountability is active on this team — but selectively. It fires for the visible, high-stakes moments. It goes quiet for the slow-burn patterns: the underperformance that becomes normalised over time, the direction that quietly drifts off course, the gap that everyone steps around without naming. The distinction between Yellow and Red on this dimension is not capability — it's timing. Team 16 can call things out. What it hasn't yet built is the habit of doing so <em>early</em>, before the pattern has already run for 43 minutes, or 43 days, and before the cost of raising it starts to feel too high.
+        </div>
+      </div>
+    </div>
+
+    <div class="behaviors">
+
+      <div class="behavior-block red">
+        <div class="behavior-flag">🚩 Red Flag — A pattern everyone could see, and nobody named</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The right lane member was flagged as "slow in learning from mistakes." The same pattern — cautious, low-output, disengaged from helping — continued from start to finish, with no self-correction and no peer correction. Zone 4/7 hit 7 dead ends because the team kept going in the same wrong direction without anyone stopping to redirect.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag blind">Blindspot</div>
+              The right lane member's pattern ran for the full 43 minutes without anyone addressing it. This isn't because the team didn't notice — it's because no one found the words. In your real work, this is the recurring gap that gets worked around every sprint, the habit that becomes normal because nobody named it early enough. Silence about a pattern is effectively approving it. The longer it runs without being raised, the harder it becomes to raise at all.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block yellow">
+        <div class="behavior-flag">🟡 Yellow Flag — Accountable in a crisis, quieter in the slow burn</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              When the misleading information appeared, the team caught it quickly and held each other to a high standard. But the right lane member's consistent underperformance went unaddressed the entire game. The team was selectively accountable: sharp when the stakes were obvious, quieter when the problem was slower and less visible.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag watch">Watch For</div>
+              This team is responsive but not yet proactive about accountability. You'll escalate the urgent, obvious problem quickly. You'll be slower to address the slow-burn pattern that nobody's officially flagged as a crisis. In real work, this creates a two-tier reality: visible failures get addressed; invisible ones compound quietly until they can't be ignored. The shift is developing the habit of naming the slow patterns before they become the fast ones.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block green">
+        <div class="behavior-flag">🟢 Green Flag — Self-correction without needing to be told</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The middle lane member hit dead ends but didn't hit the same ones twice — they self-corrected quietly, accurately, and without fuss. The team also held each other to a duty of care during the rescues, stepping in before the situation became unrecoverable, without being asked.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag strength">Strength</div>
+              The middle lane member is also your accountability anchor — they make a mistake, register it, adjust, and move forward. No drama, no excuses. In real work, this person almost certainly delivers on their commitments, owns their errors cleanly, and doesn't repeat the same miss twice. This is the standard this team needs to build toward collectively. The question to sit with: what would it take for every member to hold themselves to this level — and for the team to make it safe to hold each other there too?
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insights-box">
+      <div class="box-label">Key Insights</div>
+      <ul>
+        <li>Zone 4/7's 7 dead ends are the clearest accountability data point in the whole game. This team didn't have a shared language for redirecting each other in real time — and the data shows exactly what that silence cost: 7 wrong turns instead of 1 or 2.</li>
+        <li>The right lane member's pattern continued unchanged for 43 minutes because nobody found a way to name it. In real work, that same dynamic means a recurring miss can go unaddressed for months. Silence doesn't protect anyone — it just delays the reckoning and makes it more expensive when it arrives.</li>
+        <li>The middle lane member is the team's accountability north star. If this team can build a culture where everyone holds themselves to that standard — and where it's safe to hold each other there — the group's performance ceiling goes up meaningfully.</li>
+      </ul>
+    </div>
+
+    <div class="recs-box">
+      <div class="box-label">Possible Recommendations</div>
+      <ul>
+        <li><span class="rec-num">1</span> Agree as a team on a low-friction phrase for real-time redirects — short, non-personal, and easy to say, like "we've been here before" or "let's try a different route." The easier it is to say, the more likely someone says it before the 7th dead end.</li>
+        <li><span class="rec-num">2</span> End every project with a short "patterns audit" — not a blame session, but a shared look at what the team kept doing even when it wasn't working. Focus on team-level patterns, not individuals. This makes accountability a shared responsibility, not a personal attack.</li>
+        <li><span class="rec-num">3</span> Use the middle lane member's approach as the team's benchmark openly. "What would it look like if we all operated this way?" is a more powerful question than any retrospective format — because it names the standard and asks the whole team to close the gap.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ═══ AREA 5 ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="dysfunc-number n5">5</div>
+      <div class="section-title-block">
+        <div class="section-tag">Area 5 — The Outcome Layer</div>
+        <div class="section-title">Playing for the Team, Not Just Yourself</div>
+        <div class="section-plain-name">In the framework: "Inattention to Results"</div>
+        <div class="section-zone-row">
+          <div class="zone-badge yellow"><div class="zone-badge-dot"></div> Yellow Zone</div>
+        </div>
+        <div class="zone-descriptor yellow">
+          <span class="zd-label">What Yellow Zone Means for Team 16</span>
+          This is the most optimistic Yellow in the report. Team 16 crossed the finish line together, with genuine collective effort: rescues happened without being asked, misleading information was shared, the maze was completed. The care for the team's result was real — and that matters. The Yellow comes from the margin and the split: 2:42 to spare, final zones reached at 41:03 of 43:45 minutes, and a clear divide between members who oriented toward the team's best possible outcome and a member who stayed oriented toward personal safety. Yellow on results means the team cares about what it delivers together. The gap is alignment — getting every member's individual effort pulling in the same direction as that collective care. A version of this team with stronger trust, less silence, and more consistent commitment wouldn't have needed 94% of their time to cover 94% of the journey. They would have arrived with room to spare — not barely.
+        </div>
+      </div>
+    </div>
+
+    <div class="behaviors">
+
+      <div class="behavior-block red">
+        <div class="behavior-flag">🚩 Red Flag — One member's pace became the whole team's ceiling</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              The right lane member moved at their own pace throughout — making "the easiest tasks look difficult" and slowing the team down. With 21 total falls and the final stage only reached in the last two minutes, the data shows a direct line between one member's personal caution and the team's collective margin. Their comfort was the team's constraint.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag blind">Blindspot</div>
+              This is the downstream effect of everything above — untouched trust, unspoken concerns, incomplete commitment, unchallenged patterns all showing up in the final result. In real work, this member's individual output may look adequate in isolation. What doesn't show up in their personal metrics is the cost they create for everyone around them: the extra margin used, the energy redistributed, the result left at 94% of what was possible. Showing someone that connection — clearly, without blame — is often what changes things.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block yellow">
+        <div class="behavior-flag">🟡 Yellow Flag — Got there, but left a better result on the table</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              Team 16 completed the maze — with 2:42 to spare. But the final zones weren't reached until 41:03 of 43:45 minutes. The team used nearly all of their time to complete nearly all of the journey. They arrived. A better version of this same team would have arrived 10–15 minutes earlier.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag watch">Watch For</div>
+              This team delivers. That's real and worth acknowledging. But this team consistently delivers at the lower end of what it's capable of — not because of missing capability, but because not everyone is oriented toward the team's <em>best</em> possible result. In real work, "we delivered" is the floor. This team has the pieces to operate significantly closer to its ceiling. The shift is agreeing on what "delivering well" actually looks like — and making that the shared target, not just completion.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="behavior-block green">
+        <div class="behavior-flag">🟢 Green Flag — Some members genuinely played for the team's outcome</div>
+        <div class="behavior-body">
+          <div class="behavior-col">
+            <div class="col-label">What happened in the game</div>
+            <div class="col-content">
+              Rescues happened when they were needed. The misleading information was flagged and shared. The maze was finished. Enough members of this team cared about the shared result — not just their own tasks — to carry it over the line together. The collective commitment held, even when individual commitment was uneven.
+            </div>
+          </div>
+          <div class="behavior-col">
+            <div class="col-label specific">What this reveals about Team 16</div>
+            <div class="col-content">
+              <div class="tag strength">Strength</div>
+              This is your team's most important green flag, and it almost certainly transfers to real work. You have members who adjust their behaviour for the team's outcome — not because someone asked them to, but because they genuinely care about what the team delivers together. That culture is your platform. The challenge now is two things: extending it from the high-pressure moments to everyday work, and closing the gap with the members who haven't yet made it their default.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insights-box">
+      <div class="box-label">Key Insights</div>
+      <ul>
+        <li>The 21 falls and the 41:03 zone arrival time are the final scoreboard — and they're the direct result of everything upstream. Trust gaps, unspoken concerns, incomplete commitment, and unchallenged patterns all compound into these numbers. Fix the layers below, and the final result improves.</li>
+        <li>There's a clear split in this team between members who played for the collective result and a member who played for personal safety. The team succeeded despite that split — which means the foundation is solid. The question is whether the split closes before the stakes get high enough that it can't be absorbed.</li>
+        <li>Completing the maze matters. It means this team's commitment to each other is real enough to get across the line even with friction. The work now isn't starting from scratch — it's raising the bar on what "finishing well together" actually looks like.</li>
+      </ul>
+    </div>
+
+    <div class="recs-box">
+      <div class="box-label">Possible Recommendations</div>
+      <ul>
+        <li><span class="rec-num">1</span> In reviews and retrospectives, start with "How did we perform as a team?" before "What did each person deliver?" This keeps the collective result — not individual output — as the primary measure of success.</li>
+        <li><span class="rec-num">2</span> Define together what this team's <em>best</em> result looks like — not just the acceptable one. Then use that definition to evaluate how you did. Teams that raise their own bar tend to hit it more often than teams that accept whatever arrives at the deadline.</li>
+        <li><span class="rec-num">3</span> Help every team member see the direct line between their personal behaviour and the team's collective result. Show them the data — the 41:03, the 7 dead ends, the 2:42 margin. When people can see the connection clearly, most of them choose to change.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="closing-label">Summary & What's Next</div>
+    <h3>You Finished. Now Imagine What You Could Do If Everyone Went All In.</h3>
+    <p>
+      Team 16 completed the maze — under time pressure, with uneven effort, with communication gaps, and with
+      one member's caution dragging the collective pace. They still crossed the finish line together. That's not
+      nothing — it tells you the foundation is real. The data also tells you exactly where this team is leaving
+      performance on the table: a member who hasn't felt safe enough to take risks, a group that goes quiet when
+      direction needs questioning, an energy pattern that drifts in the middle, and patterns that go unchallenged
+      because nobody's built the habit of naming them. None of these are permanent. They're learnable.
+      And every green flag in this report — the trust anchor, the alarm-raiser, the self-corrector, the rescue
+      culture — proves that the raw material for a genuinely high-performing team is already in this group.
+    </p>
+    <div class="priority-grid">
+      <div class="priority-card">
+        <div class="prio-label">Start Here — Red Zone</div>
+        <div class="prio-title">Build the Habit of Speaking Up</div>
+        <div class="prio-text">Seven dead ends in one zone is the data. Build structured moments for questioning direction — before it costs the team another seven wrong turns.</div>
+      </div>
+      <div class="priority-card">
+        <div class="prio-label">Then Build — Yellow Zones</div>
+        <div class="prio-title">Make Roles and Ownership Explicit</div>
+        <div class="prio-text">Stop moving by assumption. Name who owns what, what full commitment looks like, and what the team's best result actually is. Then hold each other to it.</div>
+      </div>
+      <div class="priority-card">
+        <div class="prio-label">Then Sustain — Green Zones</div>
+        <div class="prio-title">Scale What's Already Working</div>
+        <div class="prio-text">The rescue culture, the trust anchor, the self-corrector — these are real. Name them as team standards and build the conditions so every member can operate this way, not just a few.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="report-footer">
+  <strong>Team 16 · 5 Dysfunctions of a Team · Post-Programme Report</strong>
+  &nbsp;·&nbsp; Prepared by Aktivate
+</div>
+
+</body>
+</html>
